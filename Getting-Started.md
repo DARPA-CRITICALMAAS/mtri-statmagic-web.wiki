@@ -29,7 +29,7 @@ Give that file execute permissions:
 
 `chmod a+x ./runserver_8013.sh`
 
-Now you run that file to start the web server:
+Now you can run that file to start the web server:
 
 `./runserver_8013.sh`
 
