@@ -8,6 +8,7 @@ Set your project paths:
 ## Clone repo
 
 `cd $project_dir
+
 git clone git@github.com:DARPA-CRITICALMAAS/mtri-statmagic-web.git`
 
 
