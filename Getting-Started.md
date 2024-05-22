@@ -18,7 +18,7 @@ Set your project paths:
 
 `pip install -r $project_dir/mtri-statmagic-web/requirements.txt`
 
-## Running the app
+## Set up bash file to run the server locally
 Create a file in the project directory called **runserver_8013.sh** with this content (replace project and python env directories as needed):
 
 `#/bin/bash`
@@ -29,7 +29,9 @@ Give that file execute permissions:
 
 `chmod a+x ./runserver_8013.sh`
 
-Now you can run that file to start the web server:
+## Running the app
+
+Start the app locally:
 
 `./runserver_8013.sh`
 
