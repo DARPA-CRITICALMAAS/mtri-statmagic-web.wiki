@@ -19,7 +19,7 @@ Set your project paths:
 `pip install -r $project_dir/mtri-statmagic-web/requirements.txt`
 
 ## Running the app
-Create a file in the project directory called 'runserver_8013.sh' with this content (replace project and python env directories as needed):
+Create a file in the project directory called **runserver_8013.sh** with this content (replace project and python env directories as needed):
 
 `#/bin/bash`
 
