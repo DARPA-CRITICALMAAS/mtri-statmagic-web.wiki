@@ -1,9 +1,9 @@
 Set your project paths:
 
-`project_dir=/usr/local/project`
-
-`pythonenv=/usr/local/pythonenv/mtri-statmagic-web-env`
-
+```
+project_dir=/usr/local/project
+pythonenv=/usr/local/pythonenv/mtri-statmagic-web-env
+```
 
 ## Clone repo
 
