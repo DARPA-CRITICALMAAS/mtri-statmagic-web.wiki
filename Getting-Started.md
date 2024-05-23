@@ -17,6 +17,7 @@ git clone git@github.com:DARPA-CRITICALMAAS/mtri-statmagic-web.git
 
 ```
 python3 -m venv $pythonenv
+source $pythonenv/bin/activate
 pip install -r $project_dir/mtri-statmagic-web/requirements.txt
 ```
 
