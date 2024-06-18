@@ -45,8 +45,65 @@ You can now view the site in your browser at:
 
 `http://localhost:8013/`
 
+## Integrating React/Vite development (On `react-dev` branch for now)
 
+### Create a mamba environment with NodeJS
+```
+mamba create --name react-venv nodejs
+mamba activate react-venv
+```
+### Install the NodeJS dependencies
+```
+cd mtri-statmagic-web
+npm install
+```
 
+### To run the Vite development server
+Ensure the following block in `mtri-statmagic-web/statmagic/settings.py` is set to `True`
+```python
+# Vite configuration
+DJANGO_VITE = {
+    "default": {
+        "dev_mode": True,
+    }
+}
+```
+This will enable the Django template tags that connect to and read from the Vite dev server.  
+
+From a terminal where you have activated the `react-venv` mamba environment:
+```
+cd mtri-statmagic-web
+npm run dev
+```
+This will start the Vite development server and serve scripts specified in your template.
+
+### To build the React static files and have them served by Django
+From a terminal where you have activated the `react-venv` mamba environment:
+```
+cd mtri-statmagic-web
+npm run build
+```
+This will run a build step that bundles and minifies the React files and move them to the
+`/usr/local/project/mtri-statmagic-web/static/react/dist` directory.  
+
+From a terminal where you have activated the `mtri-statmagic-web-env` environment:
+```
+cd mtri-statmagic-web
+export DJANGO_USER_STATMAGIC_PGPASS=gimme_gimme_gallium; python manage.py collectstatic
+```
+
+Finally, edit the following block in `mtri-statmagic-web/statmagic/settings.py` to disable
+`dev_mode` for the `django-vite` plugin.
+```python
+# Vite configuration
+DJANGO_VITE = {
+    "default": {
+        "dev_mode": False,
+    }
+}
+```
+At this point, you can run the webserver using `./runserver_8013.sh` and have Django serve
+all the assets, instead of starting the Vite development server.
 
 
 
