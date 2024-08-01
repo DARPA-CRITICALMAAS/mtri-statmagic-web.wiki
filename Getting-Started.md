@@ -45,7 +45,7 @@ You can now view the site in your browser at:
 
 `http://localhost:8013/`
 
-## Integrating React/Vite development (On `react-dev` branch for now)
+## Integrating React/Vite development
 
 ### Create a mamba environment with NodeJS
 ```
@@ -56,6 +56,11 @@ mamba activate react-venv
 ```
 cd mtri-statmagic-web
 npm install
+```
+
+### Install the `django-vite` python package
+```
+pip install django_vite
 ```
 
 ### To run the Vite development server
