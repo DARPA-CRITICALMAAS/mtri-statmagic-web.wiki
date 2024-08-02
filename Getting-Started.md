@@ -27,6 +27,7 @@ Create a file in the project directory called **runserver_8013.sh** with this co
 ```
 #/bin/bash
 
+export CDR_SCHEMAS_DIRECTORY=[insert local path to cdr_schemas repo]
 export CDR_API_TOKEN=[insert MTRI's CDR API token here]
 /usr/local/pythonenv/mtri-statmagic-web-env/bin/python /usr/local/project/mtri-statmagic-web/manage.py runserver 8013
 ```
