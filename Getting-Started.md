@@ -1,3 +1,5 @@
+# Initial setup
+
 Set your project paths:
 
 ```
