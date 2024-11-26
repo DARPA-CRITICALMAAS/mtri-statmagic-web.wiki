@@ -229,7 +229,9 @@ export SYSTEM_NAME=beak_via_mtri_usgs_a
 export DATALAYER_CACHE_DIR=/home/mgbillmi/PROCESSING/beak_datalayer_cache/
 export NGROK_AUTHTOKEN=[NGROK AUTH TOKEN]
 export CDR_API_TOKEN=[CDR API TOKEN]
-/home/mgbillmi/mambaforge/envs/beak-ta3/bin/python /usr/local/project/mtri-statmagic-web/cdr/subscriber_server.py
+/home/mgbillmi/mambaforge/envs/beak-ta3/bin/python /usr/local/project/mtri-statmagic-web/cdr/subscriber_server.py &
 ```
+
+* To disconnect from the terminal session without losing the listener job, type `Ctrl-D`. If the session is lost due to loss of internet connectivity, the job will stop.
 
 
