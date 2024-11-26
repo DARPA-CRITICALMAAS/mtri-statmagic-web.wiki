@@ -205,4 +205,31 @@ sudo chown www-data /var/log/mapserver
 sudo service apache2 restart
 ```
 
+# Beak server setup
+
+(`mtri-statmagic-web` repo has to be installed on same system)
+
+## Clone repo
+```
+cd $project_dir
+git clone git@github.com:DARPA-CRITICALMAAS/beak-ta3.git
+```
+
+## Setup virtual env
+See [Setting up a local conda environment](https://github.com/DARPA-CRITICALMAAS/beak-ta3/tree/main?tab=readme-ov-file#setting-up-a-local-conda-environment).
+
+## Create *ngrok* auth token
+* Go to [ngrok.com](https://ngrok.com/), log in or sign up.
+* On the left, go to *Your Authtoken*, copy the token, and insert into the `export` line below vvv
+
+
+## Run the listener server
+```
+export SYSTEM_NAME=beak_via_mtri_usgs_a
+export DATALAYER_CACHE_DIR=/home/mgbillmi/PROCESSING/beak_datalayer_cache/
+export NGROK_AUTHTOKEN=[NGROK AUTH TOKEN]
+export CDR_API_TOKEN=[CDR API TOKEN]
+/home/mgbillmi/mambaforge/envs/beak-ta3/bin/python /usr/local/project/mtri-statmagic-web/cdr/subscriber_server.py
+```
+
 
