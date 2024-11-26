@@ -113,6 +113,48 @@ DJANGO_VITE = {
 At this point, you can run the webserver using `./runserver_8013.sh` and have Django serve
 all the assets, instead of starting the Vite development server.
 
+# PostgreSQL database setup
 
+`export PG_SUPERUSER=???`
+`export PG_PORT=[database port; default is 5432]`
+`export PG_DJANGO_USER_PASS=[should correspond to ./staffing/settings.py DATABASES['default']['PASSWORD']]`
+
+`sudo apt install postgresql postgis`
+
+• update /etc/postgresql/[version]/main/pg_hba.conf
+    ‣ allow access from whatever server is hosting the web app, e.g. add a line like these that give access to MTRI servers:
+
+    host	all		all		35.63.67.0/24		md5 # allow MTRI servers
+    host	all		all		35.63.66.0/24		md5 # allow MTRI servers
+
+• edit /etc/postgresql/[version]/main/postgresq.conf
+    ∘ listen addresses to *
+    ∘ increased shared memory to 4GB
+    ∘ change *data directory* here if needed
+        * owner of data directory needs to be postgres.postgres
+        
+• add PostgeSQL *superuser* [command line]:
+    ∘ sudo -i
+    ∘ su postgres
+    ∘ createuser -s $PG_SUPERUSER -P
+
+• start interactive PostGreSQL session:
+    ∘ psql -U $PG_SUPERUSER -d postgres -p $PG_PORT
+
+∘ add statmagic django role:
+    ∘ psql -U $PG_SUPERUSER -d postgres -p $PG_PORT -c "CREATE ROLE django_user_statmagic LOGIN PASSWORD '$PG_DJANGO_USER_PASS'  NOSUPERUSER INHERIT NOCREATEDB NOCREATEROLE NOREPLICATION;"
+
+• create empty database w/ postgis extension:
+    ∘ psql -U $PG_SUPERUSER -d postgres -p $PG_PORT -c "GRANT ALL ON DATABASE statmagic TO django_user_statmagic;"
+    ∘ psql -U $PG_SUPERUSER -d statmagic -p $PG_PORT -c "CREATE EXTENSION postgis;"
+
+• if needed, dump/restore database:
+    ∘ [on per510c]
+        ‣ pg_dump -h per510c -p 5433 -U $PG_SUPERUSER -W statmagic | gzip -c > /home/mgbillmi/statmagic_20241124.dump.out.gz
+        ‣ [scp to somewhere accessible to the database server]
+        
+    ∘ [on new database server]
+        ‣ gunzip statmagic_20241124.dump.out.gz
+        ‣ psql -U $PG_SUPERUSER statmagic < statmagic_20241124.dump.out 
 
 
