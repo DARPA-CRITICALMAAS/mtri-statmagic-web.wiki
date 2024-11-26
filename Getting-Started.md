@@ -116,7 +116,9 @@ all the assets, instead of starting the Vite development server.
 # PostgreSQL database setup
 
 `export PG_SUPERUSER=???`
+
 `export PG_PORT=[database port; default is 5432]`
+
 `export PG_DJANGO_USER_PASS=[should correspond to ./staffing/settings.py DATABASES['default']['PASSWORD']]`
 
 `sudo apt install postgresql postgis`
