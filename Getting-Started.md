@@ -207,7 +207,7 @@ sudo service apache2 restart
 
 # Beak server setup
 
-(`mtri-statmagic-web` and `cdr_schemas` repos have to be installed on same system)
+(`mtri-statmagic-web` and `[cdr_schemas](https://github.com/DARPA-CRITICALMAAS/cdr_schemas/tree/main)` repos have to be installed on same system)
 
 ## Clone repo
 ```
