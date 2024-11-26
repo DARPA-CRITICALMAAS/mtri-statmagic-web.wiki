@@ -163,9 +163,7 @@ psql -U $PG_SUPERUSER -d statmagic -p $PG_PORT -c "CREATE EXTENSION postgis;"
 ```
 pg_dump -h per510c -p 5433 -U $PG_SUPERUSER -W statmagic | gzip -c > /home/mgbillmi/statmagic_20241124.dump.out.gz
 ```
-        
     * [on new database server]
-
 ```
 gunzip statmagic_20241124.dump.out.gz
 psql -U $PG_SUPERUSER statmagic < statmagic_20241124.dump.out
