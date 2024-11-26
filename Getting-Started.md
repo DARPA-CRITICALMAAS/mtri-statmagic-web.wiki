@@ -134,8 +134,8 @@ export PG_DJANGO_USER_PASS=[should correspond to ./staffing/settings.py DATABASE
 * edit /etc/postgresql/[version]/main/postgresq.conf
     * listen addresses to *
     * increased shared memory to 4GB
-    * change *data directory* here if needed
-        * owner of data directory needs to be postgres.postgres
+    * change `data_directory` here if needed
+        * owner of data directory needs to be `postgres.postgres`
         
 * add PostgeSQL *superuser* [command line]:
 ```
@@ -166,6 +166,7 @@ pg_dump -h per510c -p 5433 -U $PG_SUPERUSER -W statmagic | gzip -c > /home/mgbil
 ```
         
     * [on new database server]
+
 ```
 gunzip statmagic_20241124.dump.out.gz
 psql -U $PG_SUPERUSER statmagic < statmagic_20241124.dump.out
