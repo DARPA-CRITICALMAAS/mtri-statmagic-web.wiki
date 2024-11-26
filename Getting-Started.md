@@ -85,7 +85,7 @@ npm run dev
 ```
 This will start the Vite development server and serve scripts specified in your template.
 
-### To build the React static files and have them served by Django
+## To build the React static files and have them served by Django
 From a terminal where you have activated the `react-venv` mamba environment:
 ```
 cd mtri-statmagic-web
