@@ -170,3 +170,39 @@ psql -U $PG_SUPERUSER statmagic < statmagic_20241124.dump.out
 ```
 
 
+# Tile server setup
+
+## Install MapServer and required apache libs
+```
+sudo apt install apache2 mapserver-bin libapache2-mod-fcgid
+sudo a2enmod cgi
+sudo ln -s /usr/bin/mapserv /usr/lib/cgi-bin/mapserv
+```
+## Update apache config
+```
+sudo emacs /etc/apache2/sites-enabled/000-default.conf
+```
+Add section:
+```
+ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
+<Directory "/usr/lib/cgi-bin">
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Headers "x-requested-with, Content-Type, origin, authorization, accept, client-security-token"
+    AllowOverride None
+    Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
+    Require all granted
+</Directory>
+```
+
+## Set up mapfile and log directories
+```
+sudo mkdir /var/ww/mapfiles
+
+sudo mkdir /var/log/mapserver
+sudo chown www-data.www-data /var/log/mapserver
+
+sudo chown www-data /var/log/mapserver
+sudo service apache2 restart
+```
+
+
