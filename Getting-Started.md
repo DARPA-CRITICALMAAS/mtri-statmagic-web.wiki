@@ -123,7 +123,7 @@ export PG_DJANGO_USER_PASS=[should correspond to ./staffing/settings.py DATABASE
 
 `sudo apt install postgresql postgis`
 
-* update /etc/postgresql/[version]/main/pg_hba.conf
+* update `/etc/postgresql/[version]/main/pg_hba.conf`
     * allow access from whatever server is hosting the web app, e.g. add a line like these that give access to MTRI servers:
 
 ```
@@ -131,7 +131,7 @@ export PG_DJANGO_USER_PASS=[should correspond to ./staffing/settings.py DATABASE
      host	all		all		35.63.66.0/24		md5 # allow MTRI servers
 ```
 
-* edit /etc/postgresql/[version]/main/postgresq.conf
+* edit `/etc/postgresql/[version]/main/postgresq.conf`
     * listen addresses to *
     * increased shared memory to 4GB
     * change `data_directory` here if needed
@@ -162,7 +162,6 @@ psql -U $PG_SUPERUSER -d statmagic -p $PG_PORT -c "CREATE EXTENSION postgis;"
     * [on per510c]
 ```
 pg_dump -h per510c -p 5433 -U $PG_SUPERUSER -W statmagic | gzip -c > /home/mgbillmi/statmagic_20241124.dump.out.gz
-[scp to somewhere accessible to the database server]
 ```
         
     * [on new database server]
