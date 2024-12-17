@@ -217,9 +217,12 @@ git clone git@github.com:DARPA-CRITICALMAAS/beak-ta3.git
 
 ## Setup virtual env
 See [Setting up a local conda environment](https://github.com/DARPA-CRITICALMAAS/beak-ta3/tree/main?tab=readme-ov-file#setting-up-a-local-conda-environment).
+
 Additional dependencies:
+```
 pip install ngrok unicorn optuna fastapi somoclu gdal
 pip install GDAL==$(gdal-config --version | awk -F'[.]' '{print $1"."$2}') --global-option=build_ext --global-option="-I/usr/include/gdal/"
+```
 
 ## Create *ngrok* auth token
 * Go to [ngrok.com](https://ngrok.com/), log in or sign up.
